@@ -1,1 +1,28 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI News menu preview</title></head><body style="font-family:sans-serif;padding:24px"><p>AI News menu: pick a variant (hover or tap "AI News" in the header; on a phone open the menu first).</p><p><a href="a.html">Variant A</a> &nbsp; <a href="b.html">Variant B</a> &nbsp; <a href="c.html">Variant C</a></p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI News menu: 3 options</title>
+<style>
+html,body{margin:0;height:100%;font-family:system-ui,sans-serif;background:#eef2f7}
+.bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:6px;padding:8px 10px;background:#fff;border-radius:999px;box-shadow:0 8px 28px rgba(15,23,42,.25);font-size:14px}
+.bar span{padding:0 8px;color:#475569}
+.bar button{border:0;border-radius:999px;width:38px;height:38px;font-weight:700;font-size:15px;cursor:pointer;background:#e8eef8;color:#0f172a}
+.bar button.on{background:#024ad8;color:#fff}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<iframe id="f" title="AI News menu preview"></iframe>
+<div class="bar" role="group" aria-label="Variant"><span>AI News menu</span><button data-v="a">A</button><button data-v="b">B</button><button data-v="c">C</button></div>
+<script>
+(function(){
+var f=document.getElementById('f'),bs=document.querySelectorAll('.bar button');
+function set(v){if('abc'.indexOf(v)<0)v='b';f.src=v+'.html';bs.forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});history.replaceState(null,'','#'+v);}
+bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.v)})});
+set((location.hash||'#b').slice(1));
+})();
+</script>
+</body>
+</html>
