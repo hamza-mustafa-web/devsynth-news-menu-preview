@@ -1,0 +1,74 @@
+/* AI News menu, variant A (prototype prefix nwa-, only linked from a.html). Panel keeps the theme classes dsh-mega nw-mm (open/close, id nw-mm); everything inside is scoped to .nwa.
+   Blue left box: topics with small translucent sub-topic pills. Right: one large story (picture shown whole, 2:1) and two small "Also new" stories. Longhand fonts only. */
+.nwa{
+  --nwa-blue:#0182CA;
+  --nwa-label:#0369A1;
+  --nwa-navy:#0B1120;
+  --nwa-text:#334155;
+  --nwa-muted:#475569;
+  --nwa-line:#E2E8F0;
+  --nwa-soft:#EAF3FC;
+}
+.nwa .dsh-mega__in{grid-template-columns:minmax(0,.95fr) minmax(0,1.75fr);min-height:0;max-height:calc(100vh - 110px);overflow:auto}
+.nwa a{text-decoration:none}
+.nwa a:focus-visible{outline:2px solid #024AD8;outline-offset:2px}
+.nwa .nwa-side a:focus-visible{outline-color:#fff}
+/* left box */
+.nwa .nwa-side{padding:26px 28px 22px;border-right:0}
+.nwa .nwa-side .dsh-mega__k{position:relative}
+.nwa .nwa-side .nwa-p{position:relative;margin:6px 0 12px;font-family:Inter,sans-serif;font-size:14.5px;font-weight:400;letter-spacing:0;line-height:1.5;color:#E6F2FF}
+.nwa-tp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:6px 0 7px;border-top:1px solid rgba(255,255,255,.22)}
+.nwa-tp:last-of-type{margin-bottom:10px}
+.nwa-tp__h{grid-area:1/1;display:flex;align-items:center;gap:12px;padding:2px 8px;margin:0 -8px;border-radius:12px;transition:background-color .2s}
+.nwa-tp__h:hover,.nwa-tp__h:focus-visible{background:rgba(255,255,255,.12)}
+.nwa-ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.18);color:#fff;transition:background-color .2s,color .2s}
+.nwa-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nwa-tp__h:hover .nwa-ic,.nwa-tp__h:focus-visible .nwa-ic{background:#fff;color:#024AD8}
+.nwa-tp__t{min-width:0;font-family:Poppins,sans-serif;font-size:15.5px;font-weight:600;line-height:1.3;color:#fff}
+.nwa-tp__t small{margin-left:8px;font-family:Inter,sans-serif;font-size:13px;font-weight:400;color:#E6F2FF}
+.nwa-tp__all{grid-area:1/2;display:flex;align-items:center;gap:8px;min-height:34px;margin:0 -8px 0 0;padding:4px 8px;border-radius:12px;font-family:Poppins,sans-serif;font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap;color:#fff;transition:background-color .2s}
+.nwa-tp__all:hover,.nwa-tp__all:focus-visible{background:rgba(255,255,255,.12)}
+.nwa-tp__all i,.nwa-more i{font-style:normal;transition:transform .25s}
+.nwa-tp__all:hover i{transform:translateX(4px)}
+.nwa-subs{grid-area:2/1/3/3;display:flex;flex-wrap:wrap;gap:6px;padding-left:44px;margin-top:1px}
+.nwa-sub{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.14);font-family:Inter,sans-serif;font-size:13px;font-weight:500;line-height:1.35;color:#fff;transition:background-color .2s,border-color .2s}
+.nwa-sub:hover,.nwa-sub:focus-visible{background:rgba(255,255,255,.26);border-color:#fff}
+.nwa-n{font-family:Inter,sans-serif;font-size:12.5px;font-weight:600;color:#E6F2FF;font-variant-numeric:tabular-nums}
+.nwa .nwa-side .dsh-mega__all{margin-top:auto;padding:12px 16px}
+/* right: stories */
+.nwa-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;padding:24px 30px 24px 28px;align-items:stretch;min-width:0}
+.nwa-feat{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--nwa-line);border-radius:18px;background:#fff;transition:transform .25s,border-color .25s,box-shadow .25s}
+.nwa-feat:hover,.nwa-feat:focus-visible{transform:translateY(-3px);border-color:rgba(1,130,202,.5);box-shadow:0 14px 34px rgba(1,130,202,.16)}
+.nwa-pic{display:block;overflow:hidden;background:var(--nwa-soft)}
+.nwa-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.nwa-pic--lg{width:100%;aspect-ratio:2/1}
+.nwa-pic--sm{flex:none;width:164px;aspect-ratio:2/1;border-radius:10px}
+.nwa-fx{flex:1 1 auto;display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px 20px 18px}
+.nwa-flag{align-self:flex-start;display:inline-block;padding:4px 10px;border-radius:999px;background:var(--nwa-soft);font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--nwa-label)}
+.nwa-cat{font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;color:var(--nwa-label)}
+.nwa-ft{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:Poppins,sans-serif;font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.3px;color:var(--nwa-navy)}
+.nwa-st{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:Poppins,sans-serif;font-size:15px;font-weight:600;line-height:1.35;color:var(--nwa-navy)}
+.nwa-date{font-family:Inter,sans-serif;font-size:13px;line-height:1.4;color:var(--nwa-muted);font-variant-numeric:tabular-nums}
+.nwa-fx .nwa-date{margin-top:auto}
+.nwa-smls{display:flex;flex-direction:column;gap:14px;min-width:0}
+.nwa-lbl{display:flex;align-items:center;gap:9px;margin:0;font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;line-height:1.3;color:var(--nwa-label)}
+.nwa-live{flex:none;position:relative;width:8px;height:8px;border-radius:50%;background:#22C55E}
+.nwa-live::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #22C55E;opacity:0;animation:nwa-pulse 2s ease-out infinite}
+@keyframes nwa-pulse{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.4);opacity:0}}
+.nwa-sm{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;padding:12px;border:1px solid var(--nwa-line);border-radius:16px;background:#fff;transition:transform .25s,border-color .25s,box-shadow .25s}
+.nwa-sm:hover,.nwa-sm:focus-visible{transform:translateY(-2px);border-color:rgba(1,130,202,.5);box-shadow:0 10px 24px rgba(1,130,202,.14)}
+.nwa-sm__r{display:flex;align-items:center;gap:12px;min-width:0}
+.nwa-smx{display:flex;flex-direction:column;gap:5px;min-width:0}
+@media (max-width:1280px){
+  .nwa .nwa-side{padding:24px 22px 20px}
+  .nwa-tp__t small{display:none}
+  .nwa-main{gap:18px;padding:22px}
+  .nwa-ft{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  .nwa-live::after{animation:none}
+  .nwa-feat,.nwa-sm,.nwa-tp__h,.nwa-sub{transition:none}
+}
+/* phone drawer (theme's nw-mm-m group, both variants off): the group only needs the long labels not to push the panel wider */
+.nw-mm-m{grid-template-columns:minmax(0,1fr)}
+.nw-mm-m>*{min-width:0}

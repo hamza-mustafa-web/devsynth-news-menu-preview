@@ -1,0 +1,228 @@
+/* Home "What we build": the windows Ali approved (design-src/options/variants). 2026-10-09: h-wwb-api V1, h-wwb-portals V4,
+   h-wwb-mobile V6. 2026-10-10: h-wwb-web V7, h-wwb-saas V11, h-wwb-ai V3. Loaded after site.css on index.html only.
+   Prefix hdm- (home demo).
+   States: the window carries s1..sN classes (cumulative) and data-s (current step). The markup ships with every class on
+   and no data-s, which is the finished picture for no JS and reduced motion; assets/js/home-demos.js steps through them. */
+.hdm-tag{margin-left:auto;font:600 9.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8796AB;font-style:normal;white-space:nowrap}
+@media (max-width:640px){.hdm-api .dsh-ui__bar span,.hdm-por .dsh-ui__bar span,.hdm-web .dsh-ui__bar span,.hdm-saas .dsh-ui__bar span,.hdm-ai .dsh-ui__bar span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hdm-api .dsh-ui__bar span::before,.hdm-por .dsh-ui__bar span::before,.hdm-web .dsh-ui__bar span::before,.hdm-saas .dsh-ui__bar span::before,.hdm-ai .dsh-ui__bar span::before{flex:none}.hdm-tag{font-size:8.5px;letter-spacing:.06em}}
+/* 1. Workflow automation tab: "Two records, kept in step" (approved V1). Product and CRM records update together, then the receipts. */
+.hdm-api__body{padding:14px}
+.hdm-api__ev{display:flex;align-items:center;gap:9px;padding:8px 11px;margin-bottom:12px;border-radius:10px;background:rgba(0,177,255,.08);border:1px solid rgba(0,177,255,.22);font-size:11.5px;color:#CBD5E1;opacity:0;transform:translateY(-6px);transition:opacity .45s ease,transform .45s ease}
+.hdm-api.s1 .hdm-api__ev{opacity:1;transform:none}
+.hdm-api__ev b{color:#fff;font-weight:600}.hdm-api__ev span:nth-child(2){flex:1;min-width:0}
+.hdm-api__ev time{font-size:10px;color:#8796AB}
+.hdm-api__dot{flex:none;width:7px;height:7px;border-radius:50%;background:#00B1FF;box-shadow:0 0 0 3px rgba(0,177,255,.2)}
+.hdm-api__cols{display:grid;grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr)}
+.hdm-api__card{min-width:0;padding:11px;border-radius:12px;background:#15213A;border:1px solid rgba(255,255,255,.08)}
+.hdm-api__card header{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.07)}
+.hdm-api__card header b{display:block;font:600 12px/1.2 Poppins,sans-serif;color:#F1F5F9}
+.hdm-api__card header small{font-size:10px;color:#8796AB}
+.hdm-api__lg{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font:700 10.5px Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,#0182CA,#00B1FF)}
+.hdm-api__b .hdm-api__lg{background:#22314B;color:#7FD3FF}
+.hdm-api dl{display:grid;gap:4px;margin:0}
+.hdm-api dl>div{padding:5px 8px;border-radius:8px;transition:background-color .4s ease,box-shadow .4s ease}
+.hdm-api dt{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#8796AB}
+.hdm-api dd{display:grid;margin:1px 0 0;font:600 12.5px Inter,sans-serif;color:#F1F5F9}
+.hdm-api dd span{grid-area:1/1;transition:opacity .35s ease,transform .35s ease}
+.hdm-api dd .n{opacity:0;transform:translateY(7px);color:#7FD3FF}
+.hdm-api.s1 .hdm-api__a .f-plan .o,.hdm-api.s3 .hdm-api__b .f-plan .o,.hdm-api.s4 .f-seat .o{opacity:0;transform:translateY(-7px)}
+.hdm-api.s1 .hdm-api__a .f-plan .n,.hdm-api.s3 .hdm-api__b .f-plan .n,.hdm-api.s4 .f-seat .n{opacity:1;transform:none}
+.hdm-api.s4 .hdm-api__b .f-seat span{transition-delay:.55s}
+.hdm-api[data-s="1"] .hdm-api__a .f-plan,.hdm-api[data-s="3"] .hdm-api__b .f-plan,.hdm-api[data-s="4"] .f-seat{background:rgba(0,177,255,.12);box-shadow:inset 0 0 0 1px rgba(0,177,255,.45)}
+.hdm-api__lane{position:relative;display:grid;place-items:center}
+.hdm-api__lane::before{content:"";position:absolute;left:6px;right:6px;top:50%;border-top:1.5px dashed rgba(127,211,255,.35)}
+.hdm-api__sw{position:relative;top:-16px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;color:#7FD3FF;background:#111C30;border:1px solid rgba(0,177,255,.35)}
+.hdm-api__pk{position:absolute;left:4px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#00B1FF;box-shadow:0 0 10px rgba(0,177,255,.8);opacity:0}
+.hdm-api[data-s="2"] .hdm-api__pk,.hdm-api[data-s="4"] .hdm-api__pk{animation:hdm-api-pk .95s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes hdm-api-pk{0%{left:4px;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 13px);opacity:0}}
+.hdm-api__lbl{position:absolute;left:0;right:0;top:calc(50% + 10px);display:grid;font:600 9.5px Inter,sans-serif;white-space:nowrap}
+.hdm-api__lbl em{grid-area:1/1;font-style:normal;text-align:center;opacity:0;transition:opacity .3s ease}
+.hdm-api__lbl .w{color:#7FD3FF}.hdm-api__lbl .d{color:#4ADE80}
+.hdm-api[data-s="2"] .hdm-api__lbl .w{opacity:1}
+.hdm-api.s3 .hdm-api__lbl .d{opacity:1}
+.hdm-api[data-s="4"] .hdm-api__lbl .d{opacity:0}.hdm-api[data-s="4"] .hdm-api__lbl .w{opacity:1}
+.hdm-api__log{display:grid;gap:4px;margin:12px 0 0;padding:9px 11px;border-radius:10px;list-style:none;background:#070B14;border:1px solid rgba(255,255,255,.06);font:500 10.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#B6C2D1}
+.hdm-api__log li{display:flex;justify-content:space-between;gap:10px;opacity:0;transform:translateY(5px);transition:opacity .4s ease,transform .4s ease}
+.hdm-api__log span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hdm-api__log em{font-style:normal;color:#4ADE80}
+.hdm-api.s4 .hdm-api__log .l1,.hdm-api.s5 .hdm-api__log .l2{opacity:1;transform:none}
+@media (max-width:640px){.hdm-api__body{padding:11px}.hdm-api__cols{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}.hdm-api__card{padding:9px}.hdm-api .f-own{display:none}.hdm-api__sw{width:20px;height:20px;font-size:11px}.hdm-api__lbl{font-size:8.5px}.hdm-api__log span{white-space:normal}.hdm-api__lbl .w{display:none}.hdm-api dd{font-size:11.5px}}
+/* 2. Web portals tab: "Permission map, then a test as each role" (approved V4). */
+.hdm-por__body{padding:14px}
+.hdm-por__g{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));align-items:center;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:#15213A}
+.hdm-por__g>*{height:38px;display:flex;align-items:center;border-top:1px solid rgba(255,255,255,.05)}
+.hdm-por__g>span,.hdm-por__g>b{height:34px;border-top:0;background:#0D1527}
+.hdm-por__g b{justify-content:center;font:600 10.5px Inter,sans-serif;letter-spacing:.04em;color:#CBD5E1}
+.hdm-por__g em{padding:0 12px;font-style:normal;font-size:11.5px;color:#CBD5E1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdm-por__g i{position:relative;justify-content:center}
+.hdm-por__g i::before{content:"";width:20px;height:20px;border-radius:6px;background:#1E2C47;transition:background-color .35s ease,box-shadow .35s ease,transform .35s ease;transform:scale(.8)}
+.hdm-por__g i::after{content:"";position:absolute;opacity:0;transition:opacity .3s ease .1s}
+.hdm-por__g i.y::after{width:9px;height:5px;margin-top:-2px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.hdm-por__g i.n::after{width:8px;height:2px;border-radius:2px;background:#64748B}
+.hdm-por.s1 .c1::before,.hdm-por.s2 .c2::before,.hdm-por.s3 .c3::before{transform:none}
+.hdm-por.s1 .c1.y::before,.hdm-por.s2 .c2.y::before,.hdm-por.s3 .c3.y::before{background:linear-gradient(135deg,#0182CA,#00B1FF);box-shadow:0 3px 10px rgba(1,130,202,.35)}
+.hdm-por.s1 .c1::after,.hdm-por.s2 .c2::after,.hdm-por.s3 .c3::after{opacity:1}
+.hdm-por.s1 .c1.y::after{transition-delay:.15s}
+.hdm-por[data-s="4"] .hit::before{background:rgba(248,113,113,.25);box-shadow:0 0 0 2px rgba(248,113,113,.6)}
+.hdm-por[data-s="4"] .hdm-por__g em:nth-of-type(4){color:#fff}
+.hdm-por__test{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;min-height:46px;border-radius:11px;background:#0D1527;border:1px solid rgba(255,255,255,.07);opacity:0;transition:opacity .4s ease}
+.hdm-por.s4 .hdm-por__test{opacity:1}
+.hdm-por__as{flex:none;padding:5px 10px;border-radius:8px;font:600 10.5px Poppins,sans-serif;color:#fff;background:#024AD8}
+.hdm-por[data-s="4"] .hdm-por__as{animation:hdm-por-press .7s ease}
+.hdm-por__test p{display:grid;margin:0;font-size:11px;color:#B6C2D1}
+.hdm-por__test p em{grid-area:1/1;font-style:normal;transition:opacity .3s ease}
+.hdm-por__test b{color:#fff;font-weight:600}
+.hdm-por__test strong{color:#FCA5A5;font-weight:600}.hdm-por__test strong.g{color:#4ADE80}
+.hdm-por__test .b{opacity:0}.hdm-por.s5 .hdm-por__test .a{opacity:0}.hdm-por.s5 .hdm-por__test .b{opacity:1}
+.hdm-por.s5 .hdm-por__as{background:rgba(34,197,94,.16);color:#4ADE80}
+@media (max-width:640px){.hdm-por__body{padding:10px}.hdm-por__g{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))}.hdm-por__g em{padding:0 8px;font-size:10.5px;white-space:normal;line-height:1.2}.hdm-por__g b{font-size:9.5px}.hdm-por__as{display:none}}
+@keyframes hdm-por-press{0%{box-shadow:0 0 0 0 rgba(0,177,255,.6);transform:scale(.94)}60%{transform:scale(1)}100%{box-shadow:0 0 0 10px rgba(0,177,255,0);transform:scale(1)}}
+/* 3. Mobile tab: "Live tracking on a map" (approved V6). iPhone frame (hdm-ph) + map, van and delivery sheet (hdm-mob). */
+.hdm-ph{position:relative;flex:none;width:250px;padding:3px;border-radius:46px;background:linear-gradient(145deg,#9AA0AA 0%,#4B5059 18%,#2A2E35 50%,#4B5059 82%,#9AA0AA 100%);box-shadow:0 40px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.14)}
+.hdm-ph__bz{padding:8px;border-radius:43px;background:#05070B}
+.hdm-ph__scr{position:relative;height:520px;border-radius:35px;overflow:hidden;background:#111C30;color:#CBD5E1;font:11px/1.4 Inter,sans-serif}
+.hdm-ph__isl{position:absolute;left:50%;top:9px;width:64px;height:20px;margin-left:-32px;border-radius:20px;background:#05070B;z-index:6}
+.hdm-ph__sb{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;height:38px;padding:3px 22px 0;font:600 12px Inter,sans-serif;color:#fff}
+.hdm-ph__sig{display:flex;align-items:flex-end;gap:2px;height:10px}
+.hdm-ph__sig i{width:3px;border-radius:1px;background:#fff}.hdm-ph__sig i:nth-child(1){height:4px}.hdm-ph__sig i:nth-child(2){height:6px}.hdm-ph__sig i:nth-child(3){height:8px}.hdm-ph__sig i:nth-child(4){height:10px}
+.hdm-ph__sig .hdm-ph__bat{width:20px;height:10px;margin-left:5px;border-radius:3px;border:1.2px solid rgba(255,255,255,.8);position:relative}
+.hdm-ph__sig .hdm-ph__bat::after{content:"";position:absolute;inset:1.5px 4px 1.5px 1.5px;border-radius:1px;background:#fff}
+.hdm-ph__home{position:absolute;left:50%;bottom:7px;width:96px;height:4px;margin-left:-48px;border-radius:4px;background:rgba(255,255,255,.75);z-index:6}
+.hdm-mob{display:flex;justify-content:center;width:100%}.dsh-svc__art--phone.hdm-mob-art{margin-bottom:-40px}.hdm-mob .hdm-ph__scr{height:460px}
+.hdm-mob__map{position:absolute;left:0;top:0;width:228px;height:280px;background:#0F1A2E}
+.hdm-mob__map svg{position:absolute;inset:0;width:100%;height:100%}
+.hdm-mob__map .st path{fill:none;stroke:#1E2C47;stroke-width:12}
+.hdm-mob__map .pk{fill:#13314A}
+.hdm-mob__map .rt{fill:none;stroke:#00B1FF;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 6}
+.hdm-mob__pin,.hdm-mob__van{position:absolute;border-radius:50%}
+.hdm-mob__pin{left:182px;top:36px;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#fff}
+.hdm-mob__van{width:18px;height:18px;background:#00B1FF;box-shadow:0 0 0 6px rgba(0,177,255,.25);offset-path:path("M48 271 V229 H134 V149 H200 V69");offset-rotate:0deg;left:-9px;top:-9px;offset-distance:0%;transition:offset-distance 2.4s linear}
+.hdm-mob.s1 .hdm-mob__van{offset-distance:28%}.hdm-mob.s2 .hdm-mob__van{offset-distance:55%}.hdm-mob.s3 .hdm-mob__van{offset-distance:82%}.hdm-mob.s4 .hdm-mob__van{offset-distance:100%}
+.hdm-mob__vt{position:absolute;left:12px;bottom:10px;font:600 8.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8796AB}
+.hdm-mob__sheet{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 24px;border-radius:24px 24px 0 0;background:#18253F;box-shadow:0 -10px 24px rgba(0,0,0,.35)}
+.hdm-mob__eta b{display:grid;font:600 20px Poppins,sans-serif;color:#fff}
+.hdm-mob__eta em{grid-area:1/1;font-style:normal;opacity:0;transition:opacity .3s ease}
+.hdm-mob:not(.s1) .e0,.hdm-mob.s1:not(.s2) .e1,.hdm-mob.s2:not(.s3) .e2,.hdm-mob.s3:not(.s4) .e3,.hdm-mob.s4 .e4{opacity:1}
+.hdm-mob.s4 .e4{color:#4ADE80}
+.hdm-mob__eta small{font-size:10.5px;color:#8796AB}
+.hdm-mob__st{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 5px}
+.hdm-mob__st i{height:4px;border-radius:4px;background:#22314B;transition:background-color .4s ease}
+.hdm-mob__st .d,.hdm-mob__st .x{background:#00B1FF}.hdm-mob.s4 .hdm-mob__st .y{background:#4ADE80}
+.hdm-mob__lb{display:grid;grid-template-columns:repeat(4,1fr);font-size:8.5px;color:#8796AB}
+.hdm-mob__acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.hdm-mob__acts span{padding:9px;border-radius:12px;text-align:center;font:600 11.5px Poppins,sans-serif;color:#E2E8F0;background:rgba(255,255,255,.07)}
+.hdm-mob__acts span+span{color:#fff;background:#024AD8}
+@media (max-width:640px){.hdm-mob .hdm-ph{zoom:.86}}
+/* Shared by the 2026-10-10 windows: a green tick and a two-state text swap (old text out, new text in). */
+.hdm-tick{flex:none;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font:700 9px/1 Inter,sans-serif;font-style:normal;color:#0B1120;background:#4ADE80}
+.hdm-sw{display:inline-grid}.hdm-sw>*{grid-area:1/1;justify-self:start;transition:opacity .35s ease,transform .35s ease}.hdm-sw>.n{opacity:0;transform:translateY(5px)}
+/* 4. Web app development tab: "One screen, every screen size" (approved V7). The Orders screen narrows from desktop to tablet
+   to phone: a column drops away, then each row becomes a small card. */
+.hdm-web__b{padding:13px 14px 14px}
+.hdm-web__tb{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.hdm-web__tb span{padding:4px 10px;border-radius:999px;font:600 10px Inter,sans-serif;color:#8796AB;border:1px solid rgba(255,255,255,.08);transition:color .35s ease,background-color .35s ease,border-color .35s ease}
+.hdm-web__tb em{margin-left:auto;display:grid;font:500 10.5px ui-monospace,SFMono-Regular,Menlo,monospace;font-style:normal;color:#7FD3FF}
+.hdm-web__tb em i{grid-area:1/1;font-style:normal;justify-self:end;transition:opacity .3s ease}
+.hdm-web .w1,.hdm-web .w2{opacity:0}.hdm-web.s1 .w1,.hdm-web.s2 .w2{opacity:1}.hdm-web.s1 .w0,.hdm-web.s2 .w1{opacity:0}
+.hdm-web .d0,.hdm-web.s1 .d1,.hdm-web.s2 .d2{color:#0B1120;background:#7FD3FF;border-color:#7FD3FF}
+.hdm-web.s1 .d0,.hdm-web.s2 .d1{color:#8796AB;background:none;border-color:rgba(255,255,255,.08)}
+.hdm-web__st{height:240px;display:grid;justify-items:center;align-items:start;border-radius:12px;background:repeating-linear-gradient(90deg,transparent 0 19px,rgba(255,255,255,.025) 19px 20px),#0B1324;padding:10px 0}
+.hdm-web__fr{width:94%;border-radius:10px;background:#15213A;border:1px solid rgba(0,177,255,.35);padding:10px;overflow:hidden;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.hdm-web.s1 .hdm-web__fr{width:68%}.hdm-web.s2 .hdm-web__fr{width:44%}
+.hdm-web__fr header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.hdm-web__fr header b{font:600 12px Poppins,sans-serif;color:#F1F5F9}
+.hdm-web__fr header span{height:18px;width:38%;max-width:120px;border-radius:6px;background:#0D1527;border:1px solid rgba(255,255,255,.08)}
+.hdm-web__r{display:grid;grid-template-columns:52px minmax(0,1fr) 70px 64px;align-items:center;gap:6px;padding:6px 7px;border-radius:7px;font-size:10.5px;color:#CBD5E1;border-bottom:1px solid rgba(255,255,255,.05)}
+.hdm-web__r span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hdm-web__r .c1{font:500 10px ui-monospace,SFMono-Regular,Menlo,monospace;color:#8796AB}
+.hdm-web__r .c3 em{font-style:normal;font-weight:600;font-size:9.5px;padding:2px 7px;border-radius:999px;color:#7FD3FF;background:rgba(0,177,255,.14)}
+.hdm-web__r .c3 em.d{color:#4ADE80;background:rgba(34,197,94,.12)}
+.hdm-web__r.h{font:600 9px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8796AB}
+.hdm-web.s1 .hdm-web__r{grid-template-columns:52px minmax(0,1fr) 70px}.hdm-web.s1 .c4{display:none}
+.hdm-web.s2 .hdm-web__r{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;margin-bottom:5px;padding:7px 8px;background:#0D1527;border:1px solid rgba(255,255,255,.06)}
+.hdm-web.s2 .hdm-web__r.h,.hdm-web.s2 .hdm-web__r:last-child{display:none}.hdm-web.s2 .c1{order:1}.hdm-web.s2 .c3{order:2}.hdm-web.s2 .c2{order:3;grid-column:1/-1;color:#F1F5F9}
+.hdm-web.s2 .hdm-web__fr header span{display:none}
+.hdm-web__nt{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:#B6C2D1;opacity:0;transition:opacity .4s ease}
+.hdm-web__nt b{color:#F1F5F9;font-weight:600}
+.hdm-web.s3 .hdm-web__nt{opacity:1}
+@media (max-width:640px){.hdm-web__b{padding:11px}.hdm-web__fr{width:100%}.hdm-web.s1 .hdm-web__fr{width:80%}.hdm-web.s2 .hdm-web__fr{width:62%}.hdm-web__r{grid-template-columns:46px minmax(0,1fr) 64px}.hdm-web .c4{display:none}.hdm-web__tb span{padding:3px 7px;font-size:9px}}
+/* 5. SaaS development tab: "Plans and features, changed without a release" (approved V11). An admin turns CSV export on for
+   the Team plan, publishes it, the log shows 86 workspaces updated, and a Team customer sees the Export CSV button. */
+.hdm-saas__b{padding:13px 14px 14px}
+.hdm-saas__g{border-radius:11px;overflow:hidden;border:1px solid rgba(255,255,255,.07)}
+.hdm-saas__r{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,.8fr));align-items:center;font-size:10.5px;color:#CBD5E1;background:#15213A;border-top:1px solid rgba(255,255,255,.05)}
+.hdm-saas__r>span{min-width:0;padding:6px 9px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background-color .35s ease,box-shadow .35s ease}
+.hdm-saas__r>span:first-child{text-align:left;color:#F1F5F9}
+.hdm-saas__r.h{background:#0D1527;border-top:0}
+.hdm-saas__r.h span{font:600 9px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8796AB}
+.hdm-saas__r .ys{color:#4ADE80;font-weight:700}
+.hdm-saas__r .no{color:#475569;font-weight:700}
+.hdm-saas__r .cell{display:grid;justify-items:center}
+.hdm-saas__r .cell .hdm-sw>*{justify-self:center}
+.hdm-saas.s1 .hdm-saas__r .hot{background:rgba(0,177,255,.12);box-shadow:inset 0 0 0 1.5px #00B1FF}
+.hdm-saas.s1 .vt1>.o,.hdm-saas.s3 .vt3>.o{opacity:0;transform:translateY(-5px)}
+.hdm-saas.s1 .vt1>.n,.hdm-saas.s3 .vt3>.n{opacity:1;transform:none}
+.hdm-saas__a{opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
+.hdm-saas.s2 .va2,.hdm-saas.s3 .va3,.hdm-saas.s4 .va4{opacity:1;transform:none}
+.hdm-saas__cf{display:flex;align-items:center;gap:9px;margin-top:9px;padding:8px 10px;border-radius:10px;border:1px solid rgba(0,177,255,.4);background:#172644;font-size:10.5px;color:#CBD5E1}
+.hdm-saas__cf>span{flex:1;min-width:0}
+.hdm-saas__cf b{color:#F1F5F9;font-weight:600}
+.hdm-saas__cf em{flex:none;padding:5px 10px;border-radius:7px;font:600 10px Inter,sans-serif;font-style:normal;color:#0B1120;background:#7FD3FF}
+.hdm-saas__log{display:grid;gap:4px;margin:10px 0 0;padding:9px 11px;border-radius:10px;list-style:none;background:#070B14;border:1px solid rgba(255,255,255,.06);font:500 10.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#B6C2D1}
+.hdm-saas__log li{display:flex;justify-content:space-between;gap:10px;min-width:0}
+.hdm-saas__log li>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hdm-saas__log em{flex:none;font-style:normal;color:#4ADE80}
+.hdm-saas__cu{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:10px;background:#F1F5F9;color:#0B1120;font-size:10.5px}
+.hdm-saas__cu b{font:600 11px Poppins,sans-serif;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hdm-saas__cu em{flex:none;font:600 9.5px Inter,sans-serif;font-style:normal;color:#fff;background:#0182CA;padding:4px 9px;border-radius:6px}
+.hdm-saas__cu small{flex:none;color:#64748B;font-size:9.5px}
+@media (max-width:640px){.hdm-saas__b{padding:11px}.hdm-saas__log li>span{white-space:normal}.hdm-saas__r{grid-template-columns:minmax(0,1.05fr) repeat(3,minmax(0,.8fr));font-size:9.5px}.hdm-saas__r.h span{letter-spacing:0;font-size:8px}.hdm-saas__r.h span+span{padding:6px 2px}.hdm-saas__r>span{padding:6px 5px}.hdm-saas__cu small{display:none}}
+/* 6. AI development tab: "A document in, clean data out" (approved V3). An invoice is read field by field with a confidence
+   score; the one unclear field (PO number) goes to a person, Finance checks it, and the record goes to accounting. */
+.hdm-ai__b{padding:12px 14px 14px}
+.hdm-ai__cols{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px}
+.hdm-ai__doc{position:relative;align-self:start;padding:10px 9px;border-radius:9px;background:#F1F5F9;overflow:hidden;min-height:180px}
+.hdm-ai__doc b{display:block;font:700 9px Poppins,sans-serif;color:#0B1120;margin-bottom:6px}
+.hdm-ai__doc i{display:block;height:4px;margin-bottom:6px;border-radius:2px;background:#CBD5E1}
+.hdm-ai__doc i.k{background:#8796AB}
+.hdm-ai__doc small{display:block;margin-top:8px;font:500 8px ui-monospace,SFMono-Regular,Menlo,monospace;color:#64748B}
+.hdm-ai__scan{position:absolute;left:0;right:0;top:0;height:28px;background:linear-gradient(180deg,rgba(0,177,255,0),rgba(0,177,255,.35));border-bottom:2px solid #00B1FF;opacity:0}
+.hdm-ai[data-s="1"] .hdm-ai__scan{opacity:1;animation:hdm-ai-scan 1.4s ease-in-out forwards}
+@keyframes hdm-ai-scan{from{top:-28px}to{top:100%}}
+.hdm-ai__fl{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.hdm-ai__fl li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 9px;border-radius:8px;background:#15213A;border:1px solid rgba(255,255,255,.06);font-size:11px;transition:border-color .4s ease,background-color .4s ease}
+.hdm-ai__fl li>span{font-size:9.5px;color:#8796AB}
+.hdm-ai__fl li>b{font-weight:500;color:#F1F5F9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .4s ease}
+.hdm-ai__fl li>em{font:600 9.5px Inter,sans-serif;font-style:normal;color:#4ADE80;opacity:0;transition:opacity .4s ease}
+.hdm-ai.s2 .hdm-ai__fl li>b,.hdm-ai.s2 .hdm-ai__fl li>em{opacity:1}
+.hdm-ai.s2 .f2>*{transition-delay:.2s}.hdm-ai.s2 .f3>*{transition-delay:.4s}.hdm-ai.s2 .f4>*{transition-delay:.6s}.hdm-ai.s2 .f5>*{transition-delay:.8s}
+.hdm-ai__fl .f4>em{display:grid;justify-items:end}
+.hdm-ai__fl .f4>em span{grid-area:1/1;transition:opacity .35s ease}
+.hdm-ai__fl .f4 .lo{color:#7FD3FF}.hdm-ai__fl .f4 .rv,.hdm-ai__fl .f4 .ok{opacity:0}
+.hdm-ai.s3 .f4{border-color:rgba(0,177,255,.55);background:#172644}
+.hdm-ai.s3 .f4 .lo{opacity:0}.hdm-ai.s3 .f4 .rv{opacity:1;color:#7FD3FF}
+.hdm-ai.s4 .f4{border-color:rgba(74,222,128,.35);background:#15213A}
+.hdm-ai.s4 .f4 .rv{opacity:0}.hdm-ai.s4 .f4 .ok{opacity:1;color:#4ADE80}
+.hdm-ai__rv{display:grid;margin-top:6px;padding:7px 9px;border-radius:9px;border:1px dashed rgba(127,211,255,.4);font-size:10.5px;line-height:1.4;color:#B6C2D1;opacity:0;transition:opacity .4s ease,border-color .4s ease}
+.hdm-ai__rv span{grid-area:1/1;transition:opacity .35s ease}
+.hdm-ai__rv b{color:#7FD3FF;font-weight:600}
+.hdm-ai__rv .y{opacity:0}.hdm-ai__rv .y b{color:#4ADE80}
+.hdm-ai.s3 .hdm-ai__rv{opacity:1}
+.hdm-ai.s4 .hdm-ai__rv{border-style:solid;border-color:rgba(255,255,255,.08)}.hdm-ai.s4 .hdm-ai__rv .x{opacity:0}.hdm-ai.s4 .hdm-ai__rv .y{opacity:1}
+.hdm-ai__ft{display:flex;align-items:center;gap:8px;margin-top:9px;padding:8px 11px;border-radius:10px;background:#070B14;border:1px solid rgba(255,255,255,.06);font-size:11px;color:#B6C2D1;opacity:0;transition:opacity .45s ease}
+.hdm-ai__ft b{color:#F1F5F9;font-weight:600}
+.hdm-ai.s5 .hdm-ai__ft{opacity:1}
+@media (max-width:640px){.hdm-ai__b{padding:11px}.hdm-ai__cols{grid-template-columns:1fr}.hdm-ai__doc{display:none}.hdm-ai__fl li{grid-template-columns:64px minmax(0,1fr) auto}}
+@media (prefers-reduced-motion:reduce){.hdm-ai__scan{display:none}.hdm-web *,.hdm-saas *,.hdm-ai *{animation:none!important;transition:none!important}}
+
+/* phones: shorter window title so it never cuts off mid-word (Ali, 2026-10-11) */
+@media (max-width:480px){.hdm-opt{display:none}}
+
+/* (Technology legend equal heights moved to site.css, 2026-10-11) */
+
+/* Home FAQ lead: inline link to the MVP page (SEO internal link, 2026-10-13); same style as the About FAQ lead link */
+.dsh-faq .dsh-lead a{color:#024AD8;font-weight:600}
+.dsh-faq .dsh-lead a:hover{color:#0B1120}
+[data-theme=dark] .dsh-faq .dsh-lead a{color:#7FD3FF}
+[data-theme=dark] .dsh-faq .dsh-lead a:hover{color:#fff}
+.dsh-faq .dsh-lead{text-wrap:pretty}

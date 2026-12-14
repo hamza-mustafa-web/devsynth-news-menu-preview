@@ -1,0 +1,15 @@
+/* Home page bridge: rules the design ships as an inline <style> in index.html (right after the Industries section; the design comment
+   says to move them into site.css). Copied unchanged from design 4b60b0a so site.css stays untouched. Loaded with the Industries block. */
+/* Industries case-study links (round 2, 2026-10-09). Same look as .sv-ind__more on the Services page.
+   Hamza: move these rules into site.css next to .dsh-ind__chips. */
+.dsh-ind__case{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:4px}
+.dsh-ind__case a{font:600 15px/1.5 Poppins,sans-serif;color:#7FD3FF;transition:color .2s ease}
+.dsh-ind__case a:hover,.dsh-ind__case a:focus-visible{color:#fff}
+.dsh-ind__case a span{display:inline-block;transition:transform .25s}.dsh-ind__case a:hover span{transform:translateX(4px)}
+/* No arrow on the industry rows (home only); the dark panel already shows which one is open. */
+#industries .dsh-ind__row i{display:none}
+/* the link adds one line under the chips: a little more panel height so the text never runs into the illustration */
+.dsh-ind__panel{min-height:560px}
+@media (max-width:1100px){.dsh-ind__panel{min-height:530px}}
+@media (max-width:860px){.dsh-ind__case{flex-direction:column;gap:6px}.dsh-ind__panel{min-height:540px}}
+@media (prefers-reduced-motion:reduce){.dsh-ind__case a span{transition:none}}
